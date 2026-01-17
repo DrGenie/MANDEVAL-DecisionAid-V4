@@ -1,630 +1,688 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>MANDEVAL – Vaccine Mandate Decision Aid</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <link rel="stylesheet" href="styles.css">
-
-  <!-- Libraries for charts and exports -->
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-
-  <script src="script.js" defer></script>
+  <meta charset="UTF-8" />
+  <title>MANDEVAL – COVID-19 Vaccine Mandate Decision Aid</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <header class="app-header">
-    <div class="app-header-inner">
+    <div class="app-brand">
+      <div class="app-logo">M</div>
       <div class="app-title-block">
-        <h1 class="app-title">MANDEVAL</h1>
-        <p class="app-subtitle">Vaccine mandate evaluation tool – Australia, France, Italy</p>
+        <h1>MANDEVAL</h1>
+        <p class="app-subtitle">Decision aid for COVID-19 vaccine mandate design (Australia, France, Italy)</p>
       </div>
-      <div class="app-header-meta">
-        <span class="app-badge">Version 1.0</span>
-        <a href="technical-appendix.html" target="_blank" rel="noopener noreferrer" class="link-plain">
-          Technical appendix
-        </a>
-      </div>
+    </div>
+    <div class="app-meta">
+      <span>Version: <strong>v1.1.0</strong></span>
+      <span>Built: Jan 2026</span>
     </div>
   </header>
 
-  <nav class="tab-bar" aria-label="Main navigation">
-    <button class="tab-link active" data-tab="introTab" type="button">Introduction</button>
-    <button class="tab-link" data-tab="designTab" type="button">Mandate design features</button>
-    <button class="tab-link" data-tab="settingsTab" type="button">Settings & assumptions</button>
-    <button class="tab-link" data-tab="configTab" type="button">Configuration</button>
-    <button class="tab-link" data-tab="costsTab" type="button">Costing</button>
-    <button class="tab-link" data-tab="resultsTab" type="button">Results & MRS</button>
-    <button class="tab-link" data-tab="scenariosTab" type="button">Saved scenarios</button>
-    <button class="tab-link" data-tab="briefingsTab" type="button">Briefings & AI</button>
-    <button class="tab-link" data-tab="exportTab" type="button">Exports</button>
+  <nav class="tabs">
+    <button class="tab-link active" data-tab="tab-intro">Introduction</button>
+    <button class="tab-link" data-tab="tab-features">Mandate design features</button>
+    <button class="tab-link" data-tab="tab-settings">Settings</button>
+    <button class="tab-link" data-tab="tab-config">Configuration</button>
+    <button class="tab-link" data-tab="tab-costs">Costing</button>
+    <button class="tab-link" data-tab="tab-results">Results</button>
+    <button class="tab-link" data-tab="tab-scenarios">Saved scenarios &amp; exports</button>
+    <button class="tab-link" data-tab="tab-briefings">Briefings &amp; AI prompts</button>
+    <button class="tab-link" data-tab="tab-appendix">Technical appendix</button>
   </nav>
 
   <main class="app-main">
-
-    <!-- INTRODUCTION -->
-    <section id="introTab" class="tab-panel active">
-      <div class="grid-two">
-        <div class="card">
-          <h2>What this tool does</h2>
-          <p>
-            MANDEVAL helps governments and public health teams compare alternative COVID-19 vaccine
-            mandate designs across Australia, France and Italy. It combines preference evidence from a
-            multi-country discrete choice experiment with a simple cost–benefit framework.
-          </p>
-          <p>
-            You can configure mandate scope and exemptions, choose a coverage threshold to lift the
-            mandate, set expected lives saved per 100,000 people, and explore the implications for
-            costs, benefits, and predicted public support.
-          </p>
-        </div>
-        <div class="card">
-          <h2>How to use it</h2>
-          <ol class="plain-list numbered">
-            <li>Set the <strong>Settings & assumptions</strong> that apply to your analysis (time horizon, currency, value per life saved).</li>
-            <li>Use <strong>Configuration</strong> to pick a country, outbreak scenario, mandate design, population covered, and expected lives saved per 100,000.</li>
-            <li>Enter <strong>Costing</strong> inputs for administration, communication, enforcement and support.</li>
-            <li>Review <strong>Results &amp; MRS</strong>, save scenarios, and use <strong>Briefings &amp; AI</strong> to generate decision-ready text.</li>
-          </ol>
-          <p class="note">
-            The tool is designed as a transparent framework. All numeric inputs can be replaced with
-            country-specific values from epidemiological models, costing work, or regulatory guidance.
-          </p>
-        </div>
-      </div>
-    
-      <div class="context-banner">
-        This decision aid summarises preference and cost–benefit evidence from surveys and costing
-        assumptions. It does not replace legal, ethical or equity assessments, and it should be
-        used alongside local expert advice.
-      </div>
-</section>
-
-    <!-- DESIGN FEATURES TAB -->
-    <section id="designTab" class="tab-panel">
+    <!-- Introduction -->
+    <section id="tab-intro" class="tab-content active">
       <div class="card">
-        <h2>Mandate design features in the preference study</h2>
+        <h2>What this tool does</h2>
         <p>
-          The discrete choice experiment asked members of the public in Australia, France and Italy
-          to choose between alternative vaccine mandate designs and an opt-out (no mandate) option.
-          Each mandate was described using the attributes below.
+          MANDEVAL helps governments and public health agencies explore the implications of different COVID-19 vaccine
+          mandate designs in Australia, France and Italy. It combines:
         </p>
+        <ul>
+          <li>Preference evidence from a discrete choice experiment in the three countries.</li>
+          <li>Simple epidemiological inputs (expected lives saved per 100,000 people).</li>
+          <li>Indicative implementation costs and a value per life saved.</li>
+        </ul>
+        <p class="important-note">
+          The tool summarises trade-offs between predicted public support, lives saved and implementation costs.
+          It does not replace legal, ethical or political judgement.
+        </p>
+      </div>
 
-        <div class="design-grid">
-          <article class="design-card">
-            <div class="design-icon">🏥</div>
-            <h3>Scope of the mandate</h3>
-            <ul class="plain-list">
-              <li><strong>High-risk occupations only</strong><br>
-                Vaccination is required only for people in jobs with high exposure risk or essential
-                public roles (for example, healthcare workers and emergency responders).</li>
-              <li><strong>All occupations &amp; public spaces</strong><br>
-                Everyone working or entering public venues (for example, cinemas, malls, restaurants,
-                public transport) must be vaccinated.</li>
-            </ul>
-          </article>
+      <div class="card">
+        <h2>How to use this tool</h2>
+        <ol class="how-to-list">
+          <li>
+            <strong>Settings:</strong> Specify the analysis horizon, population covered, currency label and value per life
+            saved (e.g. a value of statistical life).
+          </li>
+          <li>
+            <strong>Configuration:</strong> Choose a country, outbreak scenario and mandate design (scope, exemptions,
+            coverage threshold, expected lives saved).
+          </li>
+          <li>
+            <strong>Costing:</strong> Either enter local mandate implementation costs or click “Use evidence-based
+            defaults” to load central per-capita estimates for digital systems, enforcement, communications, compensation
+            and administration.
+          </li>
+          <li>
+            <strong>Results:</strong> Review predicted public support, lives saved, benefit–cost metrics and
+            lives-saved-equivalent preferences (MRS).
+          </li>
+          <li>
+            <strong>Saved scenarios:</strong> Save and export scenarios for comparison and reporting.
+          </li>
+          <li>
+            <strong>Briefings &amp; AI prompts:</strong> Generate briefing text and prompts for Copilot or ChatGPT to
+            refine policy documents.
+          </li>
+        </ol>
+      </div>
 
-          <article class="design-card">
-            <div class="design-icon">🛡️</div>
-            <h3>Exemption policy</h3>
-            <ul class="plain-list">
-              <li><strong>Medical only</strong><br>
-                Only those with certified medical reasons (such as serious allergies) can opt out.</li>
-              <li><strong>Medical + religious</strong><br>
-                Exemptions allowed for medical reasons or documented religious beliefs.</li>
-              <li><strong>Medical + religious + personal belief</strong><br>
-                Exemptions allowed for medical reasons, religious beliefs, or strong personal
-                objections (a broader opt-out).</li>
-            </ul>
-          </article>
+      <div class="card">
+        <h2>Data and methods</h2>
+        <p>
+          Model-based public support is derived from mixed logit estimates of preferences for vaccine mandate designs in
+          Australia, France and Italy under mild and severe outbreak frames. Support is computed as the probability of
+          choosing a mandate over an opt-out option, averaged over 1,000 draws from the estimated preference
+          distributions (fixed seed for reproducibility).
+        </p>
+        <p>
+          Cost and benefit inputs are indicative and should be aligned with country-specific regulatory impact analysis
+          guidance before formal use.
+        </p>
+      </div>
+    </section>
 
-          <article class="design-card">
-            <div class="design-icon">🎯</div>
-            <h3>Coverage requirement to lift the mandate</h3>
-            <ul class="plain-list">
-              <li><strong>50% population vaccinated</strong><br>
-                Mandate lifted once 50% of the population is vaccinated (low threshold).</li>
-              <li><strong>70% population vaccinated</strong><br>
-                Mandate lifted once 70% of the population is vaccinated (most people vaccinated).</li>
-              <li><strong>90% population vaccinated</strong><br>
-                Mandate lifted once 90% of the population is vaccinated (almost everyone vaccinated).</li>
-            </ul>
-          </article>
+    <!-- Mandate design features -->
+    <section id="tab-features" class="tab-content">
+      <div class="card">
+        <h2>Mandate design attributes in the preference study</h2>
+        <p>
+          The discrete choice experiment asked members of the public in Australia, France and Italy to choose between
+          vaccine mandate options and an opt-out (no mandate) option. Each mandate was described using the attributes
+          below.
+        </p>
+      </div>
 
-          <article class="design-card">
-            <div class="design-icon">❤️</div>
-            <h3>Estimated lives saved</h3>
-            <ul class="plain-list">
-              <li><strong>10 lives per 100,000</strong></li>
-              <li><strong>25 lives per 100,000</strong></li>
-              <li><strong>35 lives per 100,000</strong></li>
-              <li><strong>40 lives per 100,000</strong></li>
-            </ul>
-            <p class="help-text">
-              In the tool, you can choose any value from 0–100 per 100,000 people. The study evidence
-              sits mainly in the 10–40 range.
-            </p>
-          </article>
+      <div class="card grid-2">
+        <div class="feature-block">
+          <h3>
+            <span class="feature-icon">🏥</span>
+            Scope of mandate
+          </h3>
+          <ul class="feature-list">
+            <li>
+              <strong>High-risk occupations only</strong><br />
+              Vaccination is required only for people in jobs with high exposure risk or essential public roles (for
+              example healthcare workers, emergency responders).
+            </li>
+            <li>
+              <strong>All occupations &amp; public spaces</strong><br />
+              Everyone working or entering public venues (for example cinemas, malls, restaurants, public transport) must
+              be vaccinated.
+            </li>
+          </ul>
+        </div>
+
+        <div class="feature-block">
+          <h3>
+            <span class="feature-icon">📜</span>
+            Exemption policy
+          </h3>
+          <ul class="feature-list">
+            <li>
+              <strong>Medical only</strong><br />
+              Only those with certified medical reasons (for example severe allergies) can opt out of vaccination.
+            </li>
+            <li>
+              <strong>Medical + religious</strong><br />
+              Exemptions are allowed for medical reasons or documented religious beliefs (with verification).
+            </li>
+            <li>
+              <strong>Medical + religious + personal belief</strong><br />
+              Exemptions are allowed for medical reasons, religious beliefs or strong personal objections (broader opt-out).
+            </li>
+          </ul>
+        </div>
+
+        <div class="feature-block">
+          <h3>
+            <span class="feature-icon">🎯</span>
+            Coverage requirement to lift mandate
+          </h3>
+          <ul class="feature-list">
+            <li>
+              <strong>50% population vaccinated</strong><br />
+              The mandate is lifted once about half of the population has been vaccinated.
+            </li>
+            <li>
+              <strong>70% population vaccinated</strong><br />
+              The mandate is lifted once most people are vaccinated and near-normal life can resume.
+            </li>
+            <li>
+              <strong>90% population vaccinated</strong><br />
+              The mandate is lifted once almost everyone is vaccinated and it is considered safe to remove all mandates.
+            </li>
+          </ul>
+        </div>
+
+        <div class="feature-block">
+          <h3>
+            <span class="feature-icon">❤️</span>
+            Expected lives saved
+          </h3>
+          <p>
+            This attribute summarises the expected epidemiological benefit from introducing a mandate, expressed as
+            lives saved per 100,000 people.
+          </p>
+          <ul class="feature-list">
+            <li><strong>10 per 100,000</strong>&nbsp;&mdash; saves about 10 lives per 100,000 people.</li>
+            <li><strong>25 per 100,000</strong>&nbsp;&mdash; saves about 25 lives per 100,000 people.</li>
+            <li><strong>35 per 100,000</strong>&nbsp;&mdash; saves about 35 lives per 100,000 people.</li>
+            <li><strong>40 per 100,000</strong>&nbsp;&mdash; saves about 40 lives per 100,000 people.</li>
+          </ul>
+          <p class="small-note">
+            In the tool, this appears as a slider from 0–100 per 100,000 people, but the realistic range for the
+            underlying study is 10–40 per 100,000.
+          </p>
         </div>
       </div>
     </section>
 
-    <!-- SETTINGS TAB -->
-    <section id="settingsTab" class="tab-panel">
+    <!-- Settings -->
+    <section id="tab-settings" class="tab-content">
       <div class="card">
-        <h2>General settings and assumptions</h2>
+        <h2>Settings</h2>
         <p>
-          Use these settings to define the time horizon, currency and value per life saved used in
-          cost–benefit calculations and briefings.
+          Use these settings to define the population, analysis horizon and value per life saved. These settings apply to
+          all scenarios.
         </p>
 
         <div class="form-grid">
           <div class="form-group">
             <label for="setting-horizon">
-              Analysis period
-              <span class="info-icon" data-tooltip="Time period over which lives saved and costs are counted (for example, one year).">i</span>
+              Analysis horizon (years)
+              <span class="info-icon" data-tooltip="Number of years over which costs and benefits are considered. For short-lived mandates, 1 year is reasonable.">i</span>
             </label>
-            <select id="setting-horizon">
-              <option value="1 year">1 year</option>
-              <option value="2 years">2 years</option>
-              <option value="5 years">5 years</option>
-            </select>
+            <input type="number" id="setting-horizon" min="0.25" step="0.25" value="1" />
+          </div>
+
+          <div class="form-group">
+            <label for="setting-population">
+              Population covered
+              <span class="info-icon" data-tooltip="Number of people exposed to the mandate (for example population under the restrictions).">i</span>
+            </label>
+            <input type="number" id="setting-population" min="0" step="10000" value="1000000" />
           </div>
 
           <div class="form-group">
             <label for="setting-currency">
               Currency label
-              <span class="info-icon" data-tooltip="This label appears next to costs and benefits (for example, AUD, EUR, or generic ‘local currency units’).">i</span>
+              <span class="info-icon" data-tooltip="Label used when displaying monetary results (for example AUD, EUR, INR, or a generic label).">i</span>
             </label>
-            <input id="setting-currency" type="text" value="local currency units">
+            <input type="text" id="setting-currency" value="local currency units" />
           </div>
 
           <div class="form-group">
-            <label for="setting-vsl-scheme">
-              Measure for value per life saved
-              <span class="info-icon" data-tooltip="Choose the approach used to value each life saved. Numeric values must be entered based on official guidance or your own analysis.">i</span>
+            <label for="setting-vsl-metric">
+              Metric for value per life saved
+              <span class="info-icon" data-tooltip="Choose how the value per life saved is interpreted, for example as a value of statistical life (VSL) or value of a life-year (VSLY).">i</span>
             </label>
-            <select id="setting-vsl-scheme">
-              <option value="vsl">Value of a statistical life (VSL)</option>
-              <option value="lifeYear">Value per life-year saved</option>
-              <option value="healthSystem">Health system willingness-to-pay threshold</option>
-              <option value="custom">Custom metric</option>
+            <select id="setting-vsl-metric">
+              <option value="vsl" selected>Value of statistical life (VSL)</option>
+              <option value="vsly">Value of a statistical life-year (VSLY)</option>
+              <option value="programme-specific">Programme-specific willingness to pay per life saved</option>
             </select>
           </div>
 
           <div class="form-group">
-            <label for="setting-vsl-value">
-              Value per life saved (numeric)
-              <span class="info-icon" data-tooltip="Enter the value used for one life saved in your analysis, in the chosen currency units. This can be drawn from national regulatory impact guidelines or other agreed sources.">i</span>
+            <label for="setting-vsl">
+              Value per life saved
+              <span class="info-icon" data-tooltip="Monetary value attached to one life saved, consistent with your regulatory or institutional guidance.">i</span>
             </label>
-            <input id="setting-vsl-value" type="number" min="0" step="1000" value="0">
+            <input type="number" id="setting-vsl" min="0" step="100000" value="5000000" />
           </div>
         </div>
 
-        <div class="form-actions">
-          <button type="button" class="btn-primary" id="btn-save-settings">Save settings</button>
-        </div>
+        <button id="btn-apply-settings" class="btn primary">Apply settings</button>
       </div>
     </section>
 
-    <!-- CONFIGURATION TAB -->
-    <section id="configTab" class="tab-panel">
-      <div class="grid-two">
-        <div class="card">
-          <h2>Configure mandate scenario</h2>
-
-          <div class="form-grid">
-            <div class="form-group">
-              <label for="cfg-country">
-                Country
-                <span class="info-icon" data-tooltip="The country whose context and preference estimates are used in calculations.">i</span>
-              </label>
-              <select id="cfg-country">
-                <option value="">Select…</option>
-                <option value="AU">Australia</option>
-                <option value="FR">France</option>
-                <option value="IT">Italy</option>
-              </select>
-            </div>
-
-            <div class="form-group">
-              <label for="cfg-outbreak">
-                Outbreak scenario
-                <span class="info-icon" data-tooltip="Mild or severe epidemiological scenario, consistent with the choice experiment framing.">i</span>
-              </label>
-              <select id="cfg-outbreak">
-                <option value="mild">Mild</option>
-                <option value="severe">Severe</option>
-              </select>
-            </div>
-
-            <div class="form-group">
-              <label for="cfg-scope">
-                Scope of mandate
-                <span class="info-icon" data-tooltip="Whether mandates apply only to high-risk occupations or to all occupations and public spaces.">i</span>
-              </label>
-              <select id="cfg-scope">
-                <option value="highrisk">High-risk occupations only</option>
-                <option value="all">All occupations and public spaces</option>
-              </select>
-            </div>
-
-            <div class="form-group">
-              <label for="cfg-exemptions">
-                Exemption policy
-                <span class="info-icon" data-tooltip="The grounds on which people can be exempted from the mandate (medical only, medical + religious, or broader personal belief exemptions).">i</span>
-              </label>
-              <select id="cfg-exemptions">
-                <option value="medical">Medical only</option>
-                <option value="medrel">Medical + religious</option>
-                <option value="medrelpers">Medical + religious + personal belief</option>
-              </select>
-            </div>
-
-            <div class="form-group">
-              <label for="cfg-coverage">
-                Coverage requirement to lift mandate
-                <span class="info-icon" data-tooltip="Vaccination coverage threshold at which the mandate is lifted (50%, 70%, or 90% of the population).">i</span>
-              </label>
-              <select id="cfg-coverage">
-                <option value="0.5">50%</option>
-                <option value="0.7">70%</option>
-                <option value="0.9">90%</option>
-              </select>
-            </div>
-
-            <div class="form-group">
-              <label for="cfg-pop">
-                Population covered (millions)
-                <span class="info-icon" data-tooltip="Number of people directly covered by the mandate, in millions. Used to scale expected lives saved and total costs.">i</span>
-              </label>
-              <input id="cfg-pop" type="number" min="0" step="0.1" value="1.0">
-            </div>
-
-            <div class="form-group">
-              <label for="cfg-lives">
-                Expected lives saved per 100,000
-                <span class="info-icon" data-tooltip="Estimated number of deaths averted per 100,000 people under this mandate design, over the chosen analysis period.">i</span>
-              </label>
-              <input id="cfg-lives" type="range" min="0" max="100" step="1" value="25">
-              <div class="range-value">
-                <span id="cfg-lives-display">25</span> lives saved per 100,000 people
-                <span class="help-text">The preference study used 10–40 per 100,000; values outside this range require additional justification.</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="form-actions">
-            <button type="button" class="btn-primary" id="btn-apply-config">Apply configuration</button>
-            <button type="button" class="btn-secondary" id="btn-save-scenario">Save scenario</button>
-          </div>
-        </div>
-
-        <div class="card">
-          <h2>Current configuration at a glance</h2>
-          <div id="cfg-summary-empty" class="muted">
-            No configuration applied yet. Configure country, outbreak scenario and design, then click
-            <strong>Apply configuration</strong> to see a summary.
-          </div>
-          <div id="cfg-summary-panel" class="summary-grid" hidden>
-            <div>
-              <h3>Context</h3>
-              <p><strong>Country:</strong> <span id="cfg-summary-country">–</span></p>
-              <p><strong>Outbreak:</strong> <span id="cfg-summary-outbreak">–</span></p>
-              <p><strong>Population covered:</strong> <span id="cfg-summary-pop">–</span></p>
-            </div>
-            <div>
-              <h3>Mandate design</h3>
-              <p><strong>Scope:</strong> <span id="cfg-summary-scope">–</span></p>
-              <p><strong>Exemptions:</strong> <span id="cfg-summary-exemptions">–</span></p>
-              <p><strong>Coverage to lift mandate:</strong> <span id="cfg-summary-coverage">–</span></p>
-              <p><strong>Expected lives saved:</strong> <span id="cfg-summary-lives">–</span></p>
-            </div>
-            <div>
-              <h3>Model-based public support</h3>
-              <p>
-                <strong>Predicted support:</strong>
-                <span id="cfg-summary-support">–</span>
-                <span class="info-icon" data-tooltip="Predicted proportion of people who would choose a mandate like this over no mandate, based on the mixed logit estimates for the selected country and outbreak scenario.">i</span>
-              </p>
-            </div>
-          </div>
-
-          <div class="headline-block">
-            <h3>Headline recommendation</h3>
-            <p id="headline-text">
-              Apply a configuration to see a concise recommendation that combines predicted public
-              support, mandate design features, indicative costs, benefits and expected public support.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- COSTING TAB -->
-    <section id="costsTab" class="tab-panel">
+    <!-- Configuration -->
+    <section id="tab-config" class="tab-content">
       <div class="card">
-        <h2>Costing of the mandate</h2>
+        <h2>Mandate configuration</h2>
         <p>
-          Enter approximate costs associated with implementing this mandate. All amounts are in the
-          currency defined in the <strong>Settings &amp; assumptions</strong> tab.
+          Select a country, outbreak scenario and mandate design. The tool uses mixed logit preference estimates to
+          calculate the predicted probability that people would support this mandate over no mandate.
         </p>
 
         <div class="form-grid">
           <div class="form-group">
+            <label for="cfg-country">
+              Country
+              <span class="info-icon" data-tooltip="Country whose preference estimates and context are used (Australia, France or Italy).">i</span>
+            </label>
+            <select id="cfg-country">
+              <option value="AU">Australia</option>
+              <option value="FR">France</option>
+              <option value="IT">Italy</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="cfg-outbreak">
+              Outbreak scenario
+              <span class="info-icon" data-tooltip="Frame under which respondents evaluated the mandate: a mild/endemic situation or a severe outbreak.">i</span>
+            </label>
+            <select id="cfg-outbreak">
+              <option value="mild">Mild / endemic</option>
+              <option value="severe">Severe outbreak</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="cfg-scope">
+              Scope of mandate
+              <span class="info-icon" data-tooltip="Who is subject to the mandate: only high-risk occupations, or all occupations and public spaces.">i</span>
+            </label>
+            <select id="cfg-scope">
+              <option value="highrisk">High-risk occupations only</option>
+              <option value="all">All occupations &amp; public spaces</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="cfg-exemptions">
+              Exemption policy
+              <span class="info-icon" data-tooltip="Criteria under which people can be exempted from the mandate (medical only, medical + religious, or medical + religious + personal belief).">i</span>
+            </label>
+            <select id="cfg-exemptions">
+              <option value="medical">Medical only</option>
+              <option value="medrel">Medical + religious</option>
+              <option value="medrelpers">Medical + religious + personal belief</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="cfg-coverage">
+              Coverage requirement to lift mandate
+              <span class="info-icon" data-tooltip="Vaccination coverage threshold at which the mandate is lifted (50%, 70% or 90% of the population vaccinated).">i</span>
+            </label>
+            <select id="cfg-coverage">
+              <option value="0.5">50% population vaccinated</option>
+              <option value="0.7">70% population vaccinated</option>
+              <option value="0.9">90% population vaccinated</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="cfg-lives">
+              Expected lives saved per 100,000
+              <span class="info-icon" data-tooltip="Epidemiological input: how many lives are expected to be saved per 100,000 people by introducing the mandate. In the study, values ranged from 10 to 40 per 100,000.">i</span>
+            </label>
+            <div class="slider-row">
+              <input type="range" id="cfg-lives" min="0" max="100" step="1" value="25" />
+              <span id="cfg-lives-display" class="slider-value">25</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button id="btn-apply-config" class="btn primary">Apply configuration</button>
+          <button id="btn-save-scenario" class="btn outline">Save scenario</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Current configuration at a glance</h2>
+        <div class="summary-grid">
+          <div>
+            <div class="summary-label">Country</div>
+            <div id="summary-country" class="summary-value">–</div>
+          </div>
+          <div>
+            <div class="summary-label">Outbreak scenario</div>
+            <div id="summary-outbreak" class="summary-value">–</div>
+          </div>
+          <div>
+            <div class="summary-label">Scope</div>
+            <div id="summary-scope" class="summary-value">–</div>
+          </div>
+          <div>
+            <div class="summary-label">Exemptions</div>
+            <div id="summary-exemptions" class="summary-value">–</div>
+          </div>
+          <div>
+            <div class="summary-label">Coverage threshold</div>
+            <div id="summary-coverage" class="summary-value">–</div>
+          </div>
+          <div>
+            <div class="summary-label">Expected lives saved</div>
+            <div id="summary-lives" class="summary-value">–</div>
+          </div>
+          <div>
+            <div class="summary-label">
+              Model-based public support
+              <span class="info-icon" data-tooltip="Predicted probability that the mandate would be chosen over no mandate, based on the mixed logit model.">i</span>
+            </div>
+            <div id="summary-support" class="summary-value">–</div>
+          </div>
+        </div>
+
+        <div class="status-chips">
+          <span id="status-support" class="status-chip status-neutral">Support: –</span>
+          <span id="status-bcr" class="status-chip status-neutral">BCR: –</span>
+          <span id="status-data" class="status-chip status-neutral">Data: –</span>
+        </div>
+
+        <div id="headlineRecommendation" class="headline-box">
+          No configuration applied yet. Configure country, outbreak scenario and design, then click “Apply configuration” to see a summary.
+        </div>
+      </div>
+    </section>
+
+    <!-- Costing -->
+    <section id="tab-costs" class="tab-content">
+      <div class="card">
+        <h2>Costing inputs</h2>
+        <p>
+          Enter indicative implementation costs for the mandate. These can be adjusted later as better estimates become
+          available. Costs are interpreted over the analysis horizon specified in the Settings tab.
+        </p>
+        <p class="small-note">
+          The “Use evidence-based defaults” button loads central per-capita mandate overheads (digital systems,
+          enforcement, communications, compensation and administration) anchored in published COVID digital and NPI
+          implementation costs in high-income settings. You can overwrite these with local estimates at any time.
+        </p>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="cost-it-systems">
+              Digital systems &amp; infrastructure
+              <span class="info-icon" data-tooltip="One-off and recurrent costs for IT systems, vaccine certificates, registries and integration. Defaults assume around 0.5 currency units per person per year, scaled by population and outbreak severity.">i</span>
+            </label>
+            <input type="number" id="cost-it-systems" min="0" step="10000" value="0" />
+          </div>
+
+          <div class="form-group">
+            <label for="cost-communications">
+              Communications &amp; public information
+              <span class="info-icon" data-tooltip="Media campaigns, public information materials and stakeholder engagement related to the mandate. Defaults assume around 0.5 currency units per person per year.">i</span>
+            </label>
+            <input type="number" id="cost-communications" min="0" step="10000" value="0" />
+          </div>
+
+          <div class="form-group">
+            <label for="cost-enforcement">
+              Enforcement &amp; compliance
+              <span class="info-icon" data-tooltip="Inspection, enforcement staff, penalties administration and other compliance activities. Defaults assume about 1 currency unit per person per year.">i</span>
+            </label>
+            <input type="number" id="cost-enforcement" min="0" step="10000" value="0" />
+          </div>
+
+          <div class="form-group">
+            <label for="cost-compensation">
+              Adverse-event monitoring &amp; compensation
+              <span class="info-icon" data-tooltip="Monitoring, pharmacovigilance and compensation schemes for vaccine-related harm. Defaults assume about 1.5 currency units per person per year.">i</span>
+            </label>
+            <input type="number" id="cost-compensation" min="0" step="10000" value="0" />
+          </div>
+
+          <div class="form-group">
             <label for="cost-admin">
-              Programme administration
-              <span class="info-icon" data-tooltip="Central coordination, staff time in ministries and public health agencies, and core programme management costs.">i</span>
+              Administration &amp; programme management
+              <span class="info-icon" data-tooltip="Policy design, legal work, coordination and routine programme management. Defaults assume around 0.5 currency units per person per year.">i</span>
             </label>
-            <input id="cost-admin" type="number" min="0" step="1000" value="0">
+            <input type="number" id="cost-admin" min="0" step="10000" value="0" />
           </div>
 
           <div class="form-group">
-            <label for="cost-comm">
-              Communication and engagement
-              <span class="info-icon" data-tooltip="Information campaigns, outreach to affected groups, and public communication to explain the mandate.">i</span>
+            <label for="cost-other">
+              Other mandate-specific costs
+              <span class="info-icon" data-tooltip="Any additional costs that are directly attributable to the mandate, including contingency. Defaults assume around 0.5 currency units per person per year.">i</span>
             </label>
-            <input id="cost-comm" type="number" min="0" step="1000" value="0">
-          </div>
-
-          <div class="form-group">
-            <label for="cost-enforce">
-              Enforcement and compliance
-              <span class="info-icon" data-tooltip="Checking vaccination status, penalties for non-compliance, inspections, and related legal or administrative costs.">i</span>
-            </label>
-            <input id="cost-enforce" type="number" min="0" step="1000" value="0">
-          </div>
-
-          <div class="form-group">
-            <label for="cost-it">
-              Digital systems and certification
-              <span class="info-icon" data-tooltip="IT systems for certificates or passes, data integration, QR code infrastructure, and system maintenance.">i</span>
-            </label>
-            <input id="cost-it" type="number" min="0" step="1000" value="0">
-          </div>
-
-          <div class="form-group">
-            <label for="cost-support">
-              Compensation and support
-              <span class="info-icon" data-tooltip="Compensation for vaccine injury, hardship support for affected workers or sectors, and resources to manage exemption requests.">i</span>
-            </label>
-            <input id="cost-support" type="number" min="0" step="1000" value="0">
+            <input type="number" id="cost-other" min="0" step="10000" value="0" />
           </div>
         </div>
 
-        <div class="form-actions">
-          <button type="button" class="btn-primary" id="btn-apply-costs">Apply costs</button>
+        <div class="btn-row">
+          <button id="btn-cost-defaults" class="btn outline">Use evidence-based defaults</button>
+          <button id="btn-apply-costs" class="btn primary">Apply costs</button>
         </div>
+      </div>
 
-        <div class="summary-grid cost-summary">
+      <div class="card">
+        <h2>Cost summary</h2>
+        <div class="summary-grid">
           <div>
-            <h3>Total implementation cost</h3>
-            <p><strong><span id="cost-total">–</span></strong></p>
+            <div class="summary-label">Total implementation cost</div>
+            <div id="summary-cost-total" class="summary-value">–</div>
           </div>
           <div>
-            <h3>Cost per 100,000 people</h3>
-            <p><strong><span id="cost-per-100k">–</span></strong></p>
-          </div>
-          <div>
-            <h3>Cost per 1 million people</h3>
-            <p><strong><span id="cost-per-1m">–</span></strong></p>
+            <div class="summary-label">
+              Largest cost component
+              <span class="info-icon" data-tooltip="The single cost category that contributes most to total costs.">i</span>
+            </div>
+            <div id="summary-cost-main" class="summary-value">–</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- RESULTS TAB -->
-    <section id="resultsTab" class="tab-panel">
+    <!-- Results -->
+    <section id="tab-results" class="tab-content">
       <div class="card">
-        <h2>Results, cost–benefit and lives-saved equivalents</h2>
+        <h2>Results</h2>
         <p>
-          This page shows the cost–benefit profile of the current configuration and the marginal
-          rates of substitution (MRS) between mandate design features and expected lives saved.
+          This section summarises predicted public support, epidemiological benefits, monetary valuation and benefit–cost
+          metrics for the current configuration.
         </p>
 
-        
-<div class="summary-grid">
-          <div>
-            <h3>Current configuration</h3>
-            <p><strong>BCR:</strong> <span id="result-bcr">–</span></p>
-            <p><strong>Net benefit:</strong> <span id="result-net-benefit">–</span></p>
-            <p><strong>Predicted support:</strong> <span id="result-support">–</span></p>
-            <p><strong>Lives saved (total):</strong> <span id="result-lives-total">–</span></p>
-            <div class="chip-row">
-              <span class="chip" id="chip-support">Support: –</span>
-              <span class="chip" id="chip-bcr">BCR: –</span>
-              <span class="chip" id="chip-data">Data: –</span>
-            </div>
-          </div>
-          <div>
-            <h3>Top policy options (saved scenarios)</h3>
-            <p class="help-text">
-              Save one or more scenarios from the <strong>Configuration</strong> tab to see them
-              ranked here by benefit–cost ratio (BCR), and cross-checked against predicted support.
+        <div class="results-grid">
+          <div class="results-block">
+            <h3>Key figures</h3>
+            <ul class="results-list">
+              <li>
+                <span class="label">Total lives saved (approx.):</span>
+                <span id="result-lives-total" class="value">–</span>
+              </li>
+              <li>
+                <span class="label">Monetary benefit of lives saved:</span>
+                <span id="result-benefit-monetary" class="value">–</span>
+              </li>
+              <li>
+                <span class="label">Total implementation cost:</span>
+                <span id="result-cost-total" class="value">–</span>
+              </li>
+              <li>
+                <span class="label">Net benefit (benefit − cost):</span>
+                <span id="result-net-benefit" class="value">–</span>
+              </li>
+              <li>
+                <span class="label">
+                  Benefit–cost ratio (BCR)
+                  <span class="info-icon" data-tooltip="Monetary benefit divided by total cost. Values above 1 suggest benefits exceed costs given the assumptions.">i</span>
+                </span>
+                <span id="result-bcr" class="value">–</span>
+              </li>
+              <li>
+                <span class="label">
+                  Predicted public support
+                  <span class="info-icon" data-tooltip="Probability, based on the mixed logit model, that people would support this mandate over no mandate.">i</span>
+                </span>
+                <span id="result-support" class="value">–</span>
+              </li>
+            </ul>
+
+            <p id="resultsNarrative" class="results-narrative">
+              Apply a configuration and, if possible, enter costs to see a narrative summary of cost–benefit performance and
+              model-based public support for the mandate.
             </p>
-            <div class="card card-nested">
-              <h4>Support versus opt-out</h4>
-              <p class="small-muted">
-                Predicted share of adults who would support this mandate versus preferring no mandate,
-                under the current assumptions.
-              </p>
-              <div class="chart-container chart-container-small">
-                <canvas id="supportChart" aria-label="Support versus opt-out chart"></canvas>
-              </div>
-            </div>
           </div>
-        </div>
 
-<div class="table-wrapper">
-          <table class="table" id="results-table">
-            <thead>
-              <tr>
-                <th>Rank</th>
-                <th>Label</th>
-                <th>Country</th>
-                <th>Outbreak</th>
-                <th>Scope</th>
-                <th>Exemptions</th>
-                <th>Coverage</th>
-                <th>BCR</th>
-                <th>Net benefit</th>
-                <th>Predicted support</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr class="empty-row">
-                <td colspan="10">No saved scenarios yet. Configure a mandate and click <strong>Save scenario</strong>.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="card">
-          <h3>Lives-saved equivalents (MRS) for this configuration</h3>
-          <p>
-            For each attribute, the marginal rate of substitution (MRS) is defined as:
-          </p>
-          <p class="math">
-            MRS<sub>k</sub> = − β<sub>k</sub> / β<sub>lives</sub>
-          </p>
-          <p>
-            This represents the change in expected lives saved (per 100,000 people) that yields the
-            same change in deterministic utility as a one-unit change in attribute <em>k</em>, holding
-            other attributes constant.
-          </p>
-          <div class="table-wrapper">
-            <table class="table" id="mrs-table">
-              <thead>
-                <tr>
-                  <th>Attribute change</th>
-                  <th>MRS (lives per 100,000)</th>
-                  <th>Interpretation</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr class="empty-row">
-                  <td colspan="3">Apply a configuration to see lives-saved equivalents for the chosen design.</td>
-                </tr>
-              </tbody>
-            </table>
+          <div class="results-block">
+            <h3>Cost–benefit profile</h3>
+            <canvas id="chart-bcr" aria-label="Chart showing benefit, cost and net benefit" role="img"></canvas>
           </div>
-          <div class="chart-container">
-            <canvas id="mrsChart" aria-label="Lives-saved equivalents chart"></canvas>
+
+          <div class="results-block">
+            <h3>Predicted public support vs opt-out</h3>
+            <canvas id="chart-support" aria-label="Chart showing predicted public support and opt-out" role="img"></canvas>
+            <p class="small-note">
+              Colours reflect indicative support levels for the mandate: green (high ≥ 70%), amber (medium 50–69%), red (low &lt; 50%).
+            </p>
           </div>
         </div>
       </div>
-    
-      
-        <div class="card">
-          <h3>Notes and distributional considerations</h3>
-          <p class="small-muted">
-            Optional: record legal, ethical or political constraints, or which groups are most
-            affected. These notes are stored with the scenario and included in exports.
-          </p>
-          <textarea id="result-notes" rows="3" class="full-width"></textarea>
-        </div>
-<div class="context-banner">
-        Remember: this tool provides structured evidence on support, costs and benefits for vaccine
-        mandates. Final decisions should also reflect legal obligations, ethical principles and the
-        distribution of impacts across groups.
-      </div>
-</section>
 
-    <!-- SAVED SCENARIOS TAB -->
-    <section id="scenariosTab" class="tab-panel">
+      <div class="card">
+        <h2>Lives-saved equivalents (MRS)</h2>
+        <p>
+          The table below interprets preferences for mandate features on a “lives saved per 100,000 people” scale.
+          Each value shows how many expected lives saved per 100,000 people would be equivalent, in terms of acceptability,
+          to the change in the mandate feature.
+        </p>
+
+        <table id="mrs-table" class="table">
+          <thead>
+            <tr>
+              <th>Change in mandate design</th>
+              <th>Lives-saved equivalent (per 100,000)</th>
+              <th>Interpretation</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+
+        <p id="mrsNarrative" class="results-narrative">
+          Configure a mandate to see how changes in scope, exemptions or coverage compare to changes in expected lives
+          saved. Positive values indicate changes that reduce acceptability; negative values indicate changes that increase
+          acceptability.
+        </p>
+      </div>
+    </section>
+
+    <!-- Saved scenarios & exports -->
+    <section id="tab-scenarios" class="tab-content">
       <div class="card">
         <h2>Saved scenarios</h2>
         <p>
-          Each saved scenario captures a complete configuration, including costs, benefits and
-          predicted public support. Use this table to compare options side by side.
+          Each saved scenario captures the current settings, mandate configuration, costs and model-based results. Click on
+          a row to populate the scenario briefing. Scenarios with missing costs or value-per-life inputs are greyed out.
         </p>
+
         <div class="table-wrapper">
-          <table class="table" id="scenarios-table">
+          <table id="scenarios-table" class="table">
             <thead>
               <tr>
-                <th>Label</th>
+                <th>#</th>
                 <th>Country</th>
                 <th>Outbreak</th>
                 <th>Scope</th>
                 <th>Exemptions</th>
                 <th>Coverage</th>
-                <th>BCR</th>
+                <th>Lives per 100,000</th>
+                <th>Total lives saved</th>
+                <th>Benefit</th>
+                <th>Cost</th>
                 <th>Net benefit</th>
-                <th>Predicted support</th>
-                <th>Pin</th>
-                <th>Actions</th>
+                <th>BCR</th>
+                <th>Support</th>
               </tr>
             </thead>
-            <tbody>
-              <tr class="empty-row">
-                <td colspan="10">No scenarios saved yet.</td>
-              </tr>
-            </tbody>
+            <tbody></tbody>
           </table>
         </div>
+
+        <div class="btn-row">
+          <button id="btn-export-csv" class="btn outline">Export scenarios (CSV)</button>
+          <button id="btn-export-excel" class="btn outline">Export scenarios (Excel-readable)</button>
+          <button id="btn-export-word" class="btn outline">Export briefing (Word)</button>
+          <button id="btn-export-pdf" class="btn outline">Export data (CSV for PDF tools)</button>
+          <button id="btn-clear-storage" class="btn danger">Clear all saved scenarios (this browser)</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Scenario briefing text</h2>
+        <p>
+          This text summarises the selected or current scenario in plain language. It can be pasted directly into emails,
+          briefing notes or meeting minutes.
+        </p>
+        <textarea id="scenario-briefing-text" rows="10"></textarea>
+        <button id="btn-copy-briefing" class="btn primary">Copy briefing text</button>
       </div>
     </section>
 
-    <!-- BRIEFINGS & AI TAB -->
-    <section id="briefingsTab" class="tab-panel">
-      <div class="grid-two">
-        <div class="card">
-          <h2>Briefing text (copy into emails or reports)</h2>
-          <p>
-            This text summarises the current configuration using the settings, costs, benefits and
-            model-based public support. You can refine it further for local context.
-          </p>
-          <textarea id="briefing-text" rows="12"></textarea>
-          <div class="form-actions">
-            <button type="button" class="btn-secondary" id="btn-copy-briefing">Copy briefing text</button>
-          </div>
-        </div>
-        <div class="card">
-          <h2>AI-ready prompts</h2>
-          <p>
-            Use these buttons to copy a structured prompt and open Copilot or ChatGPT in a new
-            window, ready for pasting. The prompt includes the current configuration and, where
-            available, the top ranked scenarios.
-          </p>
-          <div class="form-actions">
-            <button type="button" class="btn-secondary" id="btn-open-copilot">Copy prompt and open Copilot</button>
-            <button type="button" class="btn-secondary" id="btn-open-chatgpt">Copy prompt and open ChatGPT</button>
-          </div>
-        </div>
+    <!-- Briefings & AI prompts -->
+    <section id="tab-briefings" class="tab-content">
+      <div class="card">
+        <h2>Policy briefing template</h2>
+        <p>
+          This template provides a structured summary for ministers or senior officials. It is automatically populated
+          based on the current configuration, settings and costs.
+        </p>
+        <textarea id="briefing-template" rows="14"></textarea>
+        <button id="btn-copy-briefing-template" class="btn primary">Copy briefing template</button>
       </div>
-    </section>
 
-    <!-- EXPORTS TAB -->
-    <section id="exportTab" class="tab-panel">
-      <div class="grid-two">
-        <div class="card">
-          <h2>Export data</h2>
-          <p>Export scenario data for further analysis or archiving.</p>
-          <div class="form-actions">
-            <button type="button" class="btn-secondary" id="btn-export-excel">Export scenarios (Excel)</button>
-            <button type="button" class="btn-secondary" id="btn-export-csv">Export scenarios (CSV)</button>
-            <button type="button" class="btn-secondary" id="btn-export-pdf">Export summary (PDF)</button>
-            <button type="button" class="btn-secondary" id="btn-export-word">Export briefing (Word)</button>
-          </div>
-        </div>
-        <div class="card">
-          <h2>Clear local data</h2>
-          <p>
-            MANDEVAL stores your configurations only in this browser (local storage). Use the button
-            below if you want to clear all saved scenarios on this device.
-          </p>
-          <div class="form-actions">
-            <button type="button" class="btn-tertiary" id="btn-clear-storage">Clear saved scenarios</button>
-          </div>
+      <div class="card">
+        <h2>AI prompt for Copilot / ChatGPT</h2>
+        <p>
+          The prompt below is designed to refine the current scenario into a policy-ready briefing note. Copy the prompt,
+          open your preferred AI assistant, paste the text and run it.
+        </p>
+        <textarea id="ai-prompt" rows="16"></textarea>
+        <div class="btn-row">
+          <button id="btn-copy-ai-prompt" class="btn primary">Copy AI prompt</button>
+          <button id="btn-open-ai" class="btn outline">Open Copilot in a new window</button>
         </div>
       </div>
     </section>
 
+    <!-- Technical appendix -->
+    <section id="tab-appendix" class="tab-content">
+      <div class="card">
+        <h2>Technical appendix</h2>
+        <p>
+          The technical appendix explains the data sources, statistical models and cost–benefit calculations used in
+          MANDEVAL, and includes worked examples for each country. It is intended to support audit, adaptation and
+          documentation.
+        </p>
+        <ul>
+          <li>Summary of the discrete choice experiment and mixed logit / latent class models.</li>
+          <li>Coefficient tables for Australia, France and Italy under mild and severe outbreak frames.</li>
+          <li>Formal expression for model-based predicted support and numerical approximation.</li>
+          <li>Cost taxonomy, value per life saved assumptions and suggestions for country-specific calibration.</li>
+          <li>Worked examples for Italy (severe), Australia (mild) and France (mild) using the tool.</li>
+          <li>Short changelog and version history.</li>
+        </ul>
+        <p>
+          Open the full appendix in a new tab:
+          <a href="technical-appendix.html" target="_blank" rel="noopener">Open technical appendix</a>
+        </p>
+      </div>
+    </section>
   </main>
 
-  <div id="toast-container"></div>
+  <footer class="app-footer">
+    <span>MANDEVAL – Vaccine mandate decision aid</span>
+    <span>Version v1.1.0 &nbsp;|&nbsp; Built Jan 2026</span>
+  </footer>
 
+  <!-- Global tooltip -->
+  <div id="globalTooltip" class="tooltip tooltip-hidden"></div>
+
+  <!-- Toast container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
